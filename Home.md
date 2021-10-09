@@ -22,3 +22,12 @@ def mapPartitions[U: ClassTag](f: Iterator[T] => Iterator[U], preservesPartition
 ```
 二者最终都是返回 MapPartitionsRDD, 区别是map是`iter.map(cleanF)`而mapPartitions是`cleanedF(iter)`,  
 一个是迭代器执行函数, 一个函数执行迭代器, map是每一行处理一次, mapPartitions是每个分区处理一次.
+
+***
+
+SparkSQL
+
+> 函数
+* lit(): 创建常量值列
+
+* 
