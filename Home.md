@@ -2,6 +2,23 @@ Welcome to the self-learning-spark wiki!
 
 Spark version: 2.4.8_2.11
 
+![](https://images2018.cnblogs.com/blog/828460/201807/828460-20180727103616183-1650587691.png)
+
+组件:
+
+* Driver: 运行应用的main()函数并创建SparkContext
+* SparkContext: 整个应用的上下文, 控制应用的生命中期
+* RDD: Spark的基础计算单元, 一组RDD可形成执行的有向无环图RDD Graph
+* DAG Scheduler: 根据作业构建基于Stage的DAG, 并提交Stage给TaskScheduler
+* TaskScheduler: 将任务分发给Executor执行
+* SparkEnv: 线程级别的上下文, 存储运行时的重要组件的引用
+* Cluster Manager: 在Standlone模式中为Master主节点, 控制整个集群, 监控worker. 在YARN模式为ResourceManager
+* Worker: 从节点, 负责控制计算节点, 启动Executor或者Driver. 在YARN模式为NodeManager, 负责计算节点的控制
+* Executor: 执行器, 在worker node上执行任务的组件 用于启动线程池执行任务. 每个应用拥有独立的一组Executor
+
+
+***
+
 > spark submit 参数说明
 
 * --spark.driver.cores: 默认值1, driver程序运行需要的cpu内核数. 一般情况下, 都以executor作为多线程, 此时设置大于1无意义; 只有当multi-threaded application时, 设置多个才有意义.
